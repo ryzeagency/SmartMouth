@@ -11,6 +11,7 @@
   "sections": {
     "bf_2026_home_hero": {
       "type": "bf-2026-home-hero",
+      "disabled": true,
       "settings": {
         "show_marquee": true,
         "marquee_text": "Black Friday",
@@ -83,7 +84,6 @@
     },
     "smt_home_revamp_hero_bgbExK": {
       "type": "smt-home-revamp-hero",
-      "disabled": true,
       "name": "Home Revamp Hero",
       "settings": {
         "image": "shopify://shop_images/smt-revamp-hero-bg.webp",
