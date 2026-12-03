@@ -249,7 +249,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- 03 Anna and Haley ---------- */
 .smf-sec--lilac .smf-num { color: rgba(98, 70, 170, .11); }
-.smf-sisters { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 44px; }
+.smf-sisters { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
 .smf-person {
   background: #fff;
   border: 1px solid rgba(98, 70, 170, .14);
@@ -278,7 +278,7 @@ html { scroll-behavior: smooth; }
   font-weight: 700;
   color: var(--smf-violet);
 }
-.smf-person__name { font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--smf-navy); margin-top: 22px; }
+.smf-person__name { font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--smf-navy); margin-top: 6px; }
 .smf-person__role { font-size: 15px; font-weight: 600; color: var(--smf-green); margin-top: 4px; }
 .smf-person__quote {
   border-left: 4px solid var(--smf-blue);
@@ -287,8 +287,12 @@ html { scroll-behavior: smooth; }
   font-size: 16px;
   font-style: italic;
 }
-.smf-together { margin-top: 28px; border-radius: 24px; overflow: hidden; }
-.smf-together img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+.smf-together { margin-top: 44px; border-radius: 24px; overflow: hidden; }
+.smf-together img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+/* Sisters' polaroids: each photo keeps its own shape (the album rules above crop to 4:5). */
+.smf-album--sisters { margin-top: 64px; }
+.smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1.35fr 1fr; }
+.smf-album--sisters .smf-album__grid .smf-polaroid:nth-child(n) img { aspect-ratio: auto; object-position: 50% 50%; }
 .smf-cta-row { margin-top: 48px; text-align: center; }
 
 /* ---------- Cards (science, studies, record) ---------- */
@@ -339,16 +343,25 @@ html { scroll-behavior: smooth; }
 
 .smf-record { margin-top: 34px; }
 
-/* ---------- Video (hidden until a video exists) ---------- */
+/* ---------- Video (portrait 9:16, centred) ---------- */
 .smf-video {
-  position: relative;
+  display: flex;
+  justify-content: center;
   margin-top: 36px;
-  aspect-ratio: 16 / 9;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--smf-navy);
 }
-.smf-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.smf-video video {
+  display: block;
+  width: auto;
+  height: min(72vh, 680px);
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 18px 40px rgba(6, 35, 66, .18);
+}
+@media (max-width: 560px) {
+  .smf-video video { width: 100%; height: auto; }
+}
 
 /* ---------- Range ---------- */
 .smf-bottles {
@@ -439,6 +452,8 @@ html { scroll-behavior: smooth; }
   .smf-portrait { margin-top: 0; }
   .smf-album__grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .smf-album__grid .smf-polaroid:first-child img { aspect-ratio: 4 / 5; }
+  .smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1fr; }
+  .smf-album--sisters .smf-polaroid:nth-child(2) { grid-column: 1 / -1; order: -1; }
   .smf-grid3 { grid-template-columns: 1fr; }
   .smf-band ol { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .smf-close__img { max-width: 520px; }
@@ -605,39 +620,43 @@ html { scroll-behavior: smooth; }
           </div>
         </div>
 
+        <!-- One photo of the two of them, with both quotes underneath. -->
+        <figure class="smf-together">
+          <img src="{{ 'founders-anna-and-haley.webp' | asset_url }}" alt="Haley and Anna smiling together, holding SmartMouth Original and Dry Mouth rinses" width="1200" height="900" loading="lazy">
+        </figure>
+
         <div class="smf-sisters">
+          <!-- Haley left, Anna right: same order as in the photo above. -->
           <article class="smf-person">
-            <div class="smf-person__photo">
-              <!-- When Anna's portrait arrives, replace the span below with:
-                   <img src="{{ 'founders-anna-portrait.webp' | asset_url }}" alt="Portrait of Anna Timm" loading="lazy"> -->
-              <span class="smf-monogram" aria-hidden="true">AT</span>
-            </div>
-            <h3 class="smf-person__name">Anna Timm, CPA</h3>
-            <p class="smf-person__role">Director of Integrated Marketing</p>
-            <!-- When Anna's quote is approved, uncomment:
-            <blockquote class="smf-person__quote"><p>“Quote from Anna.”</p></blockquote>
-            -->
+            <h3 class="smf-person__name">Haley (Burch) Smith</h3>
+            <p class="smf-person__role">Director of FP&amp;A</p>
+            <blockquote class="smf-person__quote"><p>“My grandpa started SmartMouth to solve a problem no one else could, with a formula rooted in science and real efficacy. His dream was to get it into as many hands as possible. It grew into something he and my dad never imagined, and it was so special to witness the two of them build it together. I’m honored to now share that same experience with my sister, helping a brand that truly helps people keep growing and reach even more hands.”</p></blockquote>
           </article>
 
           <article class="smf-person">
-            <div class="smf-person__photo">
-              <!-- When Haley's portrait arrives, replace the span below with:
-                   <img src="{{ 'founders-haley-portrait.webp' | asset_url }}" alt="Portrait of Haley Smith" loading="lazy"> -->
-              <span class="smf-monogram" aria-hidden="true">HS</span>
-            </div>
-            <h3 class="smf-person__name">Haley (Burch) Smith</h3>
-            <p class="smf-person__role">Director of FP&amp;A</p>
-            <!-- When Haley's quote is approved, uncomment:
-            <blockquote class="smf-person__quote"><p>“Quote from Haley.”</p></blockquote>
-            -->
+            <h3 class="smf-person__name">Anna Timm, CPA</h3>
+            <p class="smf-person__role">Director of Integrated Marketing</p>
+            <blockquote class="smf-person__quote"><p>“Growing up around SmartMouth, I’ve always admired the passion and hard work my grandpa and dad put into building this brand. Getting to carry on what my grandpa created, and my dad helped grow is something I’m incredibly proud of — even if it means we can never have a family dinner without talking about mouthwash.”</p></blockquote>
           </article>
         </div>
 
-        <!-- When the photo of Anna and Haley together arrives, uncomment:
-        <figure class="smf-together">
-          <img src="{{ 'founders-anna-and-haley.webp' | asset_url }}" alt="Anna and Haley together" loading="lazy">
-        </figure>
-        -->
+        <div class="smf-album smf-album--sisters">
+          <p class="smf-eyebrow">Growing up</p>
+          <div class="smf-album__grid">
+            <figure class="smf-polaroid">
+              <img src="{{ 'founders-sisters-growing-up.webp' | asset_url }}" alt="Anna and Haley as little girls in matching red plaid dresses" width="634" height="794" loading="lazy">
+              <figcaption>Anna and Haley, growing up.</figcaption>
+            </figure>
+            <figure class="smf-polaroid">
+              <img src="{{ 'founders-sisters-1998.webp' | asset_url }}" alt="Anna and Haley as children, reading a book at bedtime" width="872" height="654" loading="lazy">
+              <figcaption>August 1998.</figcaption>
+            </figure>
+            <figure class="smf-polaroid">
+              <img src="{{ 'founders-sisters-italy.webp' | asset_url }}" alt="Anna and Haley together on a cobblestone street" width="720" height="900" loading="lazy">
+              <figcaption>Anna and Haley.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <div class="smf-cta-row">
           <a class="smf-btn" href="/collections/all">Shop the range</a>
@@ -728,8 +747,10 @@ html { scroll-behavior: smooth; }
       </div>
     </section>
 
-    <!-- ========== Founder video: hidden until a video exists ==========
-         To show it: uncomment this section and replace VIDEO_ID with the YouTube ID.
+    <!-- ========== Founder video ==========
+         Anna and Haley's intro video, streamed from Shopify's CDN (not stored in the theme).
+         Safari and iPhone play the adaptive stream (.m3u8); other browsers play the 720p MP4.
+         Both are Shopify's web copies of the original .mov upload (HEVC, which many browsers can't play). -->
     <section class="smf-sec smf-sec--sky" id="video" aria-labelledby="smf-video-title">
       <div class="smf-wrap">
         <div class="smf-center">
@@ -737,11 +758,22 @@ html { scroll-behavior: smooth; }
           <h2 class="smf-h2" id="smf-video-title">Hear it from Anna and Haley</h2>
         </div>
         <div class="smf-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Hear it from Anna and Haley" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1080"
+            height="1920"
+            poster="{{ 'founders-video-poster.webp' | asset_url }}"
+            aria-label="Anna and Haley introduce SmartMouth and its family story"
+          >
+            <source src="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.m3u8" type="application/vnd.apple.mpegurl">
+            <source src="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.HD-720p-4.5Mbps-102613667.mp4" type="video/mp4">
+            <p>Your browser can’t play this video. <a href="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.HD-720p-4.5Mbps-102613667.mp4">Watch it here</a>.</p>
+          </video>
         </div>
       </div>
     </section>
-    -->
 
     <!-- ========== Find your rinse ========== -->
     <section class="smf-sec smf-sec--white smf-range" id="range" aria-labelledby="smf-range-title">
@@ -771,7 +803,7 @@ html { scroll-behavior: smooth; }
         </div>
         <figure>
           <div class="smf-close__img">
-            <img src="{{ 'founders-summit-shelf.webp' | asset_url }}" alt="SmartMouth Original, Clinical and Dry Mouth products on a shelf" width="933" height="1400" loading="lazy">
+            <img src="{{ 'founders-summit-shelf.webp' | asset_url }}" alt="SmartMouth Original, Clinical and Dry Mouth products on a shelf" width="932" height="700" loading="lazy">
           </div>
           <figcaption>SmartMouth on the shelf at the Men’s Grooming Summit, October 2026. <span>Photo: Eryc Perez de Tagle.</span></figcaption>
         </figure>
