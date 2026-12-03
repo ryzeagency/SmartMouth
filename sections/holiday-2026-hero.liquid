@@ -1,0 +1,492 @@
+{%- comment -%}
+  Holiday 2026 homepage hero ("Save over 50% on extras").
+  A green strip with the offer, the holiday product scene, the 3D headline
+  art, a green card with the offer text and button, and a "$10" badge.
+
+  Every size is in container units (cqw), so the layout scales with the
+  section width the way the mockup does. Desktop and phones have their own
+  scene and their own positions (phone layout below 750px).
+
+  Without uploaded images the section uses the theme assets
+  holiday-2026-hero-desktop(-1200).webp, holiday-2026-hero-mobile.webp and
+  holiday-2026-headline.webp. Text uses the theme fonts (Poppins).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  assign link = s.button_link
+  if link == blank
+    assign link = collections['rinses'].url | default: routes.all_products_collection_url
+  endif
+
+  assign hero_font = settings.type_header_font
+  assign font_stack = hero_font.family | append: ', ' | append: hero_font.fallback_families
+-%}
+
+<style>
+  {{ hero_font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
+  {{ hero_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+
+  #shopify-section-{{ section.id }} .hh {
+    --hh-card: {{ s.card_color }};
+    --hh-card-text: {{ s.card_text_color }};
+    --hh-btn-bg: {{ s.button_color }};
+    --hh-btn-text: {{ s.button_text_color }};
+    --hh-badge-bg: {{ s.badge_color }};
+    --hh-badge-text: {{ s.badge_text_color }};
+    --hh-badge-note: {{ s.badge_note_color }};
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    font-family: {{ font_stack }};
+    background: #06120c;
+  }
+
+  /* Offer strip */
+  .hh__strip {
+    padding: 1.05cqw 2cqw;
+    font-size: max(13px, 2.05cqw);
+    line-height: 1.2;
+    font-weight: 400;
+    text-align: center;
+    text-transform: uppercase;
+    color: {{ s.strip_text_color }};
+    background: linear-gradient(180deg, {{ s.strip_color_top }} 0%, {{ s.strip_color_bottom }} 100%);
+  }
+
+  .hh .hh__strip p {
+    margin: 0;
+    color: inherit;
+    letter-spacing: 0;
+  }
+
+  /* Scene */
+  .hh__stage {
+    position: relative;
+    aspect-ratio: 2000 / 953;
+  }
+
+  .hh__bg,
+  .hh__bg img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hh__bg img {
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  .hh .hh__title {
+    position: absolute;
+    z-index: 2;
+    top: 10cqw;
+    left: 50.5%;
+    width: 42.25%;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .hh__title img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hh__card {
+    position: absolute;
+    z-index: 1;
+    top: 22.25cqw;
+    left: 55.25%;
+    box-sizing: border-box;
+    width: 32.75%;
+    padding: 3.1cqw 2cqw 2.65cqw;
+    border-radius: 2.5cqw;
+    text-align: center;
+    color: var(--hh-card-text);
+    background: var(--hh-card);
+  }
+
+  .hh .hh__text {
+    margin: 0;
+    font-size: max(14px, 1.85cqw);
+    line-height: 1.27;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: inherit;
+  }
+
+  .hh__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 63%;
+    min-height: max(44px, 4.25cqw);
+    margin-top: 1.6cqw;
+    border-radius: 999px;
+    font-size: max(15px, 1.8cqw);
+    font-weight: 700;
+    letter-spacing: .01em;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--hh-btn-text);
+    background: var(--hh-btn-bg);
+    transition: transform .15s ease;
+  }
+
+  .hh .hh__btn:hover,
+  .hh .hh__btn:focus-visible {
+    color: var(--hh-btn-text);
+    transform: translateY(-2px);
+  }
+
+  .hh .hh__btn:focus-visible {
+    outline: 3px solid var(--hh-btn-bg);
+    outline-offset: 3px;
+  }
+
+  .hh__badge {
+    position: absolute;
+    z-index: 2;
+    top: 34.15cqw;
+    left: 4.5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 9.25cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--hh-badge-text);
+    background: var(--hh-badge-bg);
+    box-shadow: 0 .6cqw 1.6cqw rgba(0, 0, 0, .35);
+    transform: rotate(-10deg);
+  }
+
+  .hh__badge-price {
+    font-size: 4cqw;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+
+  .hh__badge-note {
+    margin-top: .25cqw;
+    font-size: 1.05cqw;
+    line-height: 1;
+    font-weight: 700;
+    text-decoration: line-through;
+    text-transform: uppercase;
+    color: var(--hh-badge-note);
+  }
+
+  @media screen and (max-width: 749px) {
+    {%- unless s.strip_show_mobile %}
+      .hh__strip {
+        display: none;
+      }
+    {%- endunless %}
+
+    .hh__strip {
+      padding: 2.2cqw 4cqw;
+      font-size: 3.4cqw;
+    }
+
+    .hh__stage {
+      aspect-ratio: 1040 / 1990;
+    }
+
+    .hh__bg img {
+      object-position: 50% 68%;
+    }
+
+    .hh .hh__title {
+      top: 32.2cqw;
+      left: 9.6%;
+      width: 80.8%;
+    }
+
+    .hh__card {
+      top: 55.8cqw;
+      left: 18.75%;
+      width: 62.5%;
+      padding: 5.6cqw 4cqw 5cqw;
+      border-radius: 5cqw;
+    }
+
+    .hh .hh__text {
+      font-size: 3.3cqw;
+    }
+
+    .hh__btn {
+      width: 63%;
+      min-height: 8cqw;
+      margin-top: 2.8cqw;
+      font-size: 3.3cqw;
+    }
+
+    .hh__badge {
+      top: 79.6cqw;
+      left: 71.6%;
+      width: 17.3cqw;
+    }
+
+    .hh__badge-price {
+      font-size: 7.4cqw;
+    }
+
+    .hh__badge-note {
+      margin-top: .5cqw;
+      font-size: 2cqw;
+    }
+  }
+</style>
+
+<section class="hh" aria-label="{{ s.headline_alt | escape }}">
+  {%- if s.show_strip and s.strip_text != blank -%}
+    <div class="hh__strip">
+      <p>{{ s.strip_text | escape }}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="hh__stage">
+    <picture class="hh__bg">
+      {%- if s.mobile_image != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ s.mobile_image | image_url: width: 750 }} 750w, {{ s.mobile_image | image_url: width: 1100 }} 1100w"
+          sizes="100vw"
+        >
+      {%- elsif s.desktop_image == blank -%}
+        <source media="(max-width: 749px)" srcset="{{ 'holiday-2026-hero-mobile.webp' | asset_url }}">
+      {%- endif -%}
+      {%- if s.desktop_image != blank -%}
+        <img
+          src="{{ s.desktop_image | image_url: width: 2000 }}"
+          srcset="{{ s.desktop_image | image_url: width: 1200 }} 1200w, {{ s.desktop_image | image_url: width: 2000 }} 2000w, {{ s.desktop_image | image_url: width: 2560 }} 2560w"
+          sizes="100vw"
+          width="{{ s.desktop_image.width }}"
+          height="{{ s.desktop_image.height }}"
+          alt="{{ s.image_alt | escape }}"
+          fetchpriority="high"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'holiday-2026-hero-desktop.webp' | asset_url }}"
+          srcset="{{ 'holiday-2026-hero-desktop-1200.webp' | asset_url }} 1200w, {{ 'holiday-2026-hero-desktop.webp' | asset_url }} 2000w"
+          sizes="100vw"
+          width="2000"
+          height="1291"
+          alt="{{ s.image_alt | escape }}"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </picture>
+
+    <h2 class="hh__title">
+      {%- if s.headline_image != blank -%}
+        {{ s.headline_image | image_url: width: 1200 | image_tag: alt: s.headline_alt, loading: 'eager', width: 844 }}
+      {%- else -%}
+        <img src="{{ 'holiday-2026-headline.webp' | asset_url }}" alt="{{ s.headline_alt | escape }}" width="844" height="293">
+      {%- endif -%}
+    </h2>
+
+    <div class="hh__card">
+      {%- if s.card_text != blank -%}
+        <p class="hh__text">{{ s.card_text | escape | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="hh__btn" href="{{ link }}">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if s.show_badge and s.badge_price != blank -%}
+      <div class="hh__badge">
+        <span class="hh__badge-price">{{ s.badge_price | escape }}</span>
+        {%- if s.badge_note != blank -%}
+          <span class="hh__badge-note"><span class="visually-hidden">Regular </span>{{ s.badge_note | escape }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Holiday Hero",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Offer strip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_strip",
+      "label": "Show offer strip",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "strip_show_mobile",
+      "label": "Show offer strip on mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "strip_text",
+      "label": "Strip text",
+      "default": "Holiday sale: buy any 2 rinses, add the travel pack for $10."
+    },
+    {
+      "type": "color",
+      "id": "strip_color_top",
+      "label": "Strip color (top)",
+      "default": "#016933"
+    },
+    {
+      "type": "color",
+      "id": "strip_color_bottom",
+      "label": "Strip color (bottom)",
+      "default": "#013A1B"
+    },
+    {
+      "type": "color",
+      "id": "strip_text_color",
+      "label": "Strip text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop scene",
+      "info": "Leave empty to use the holiday scene. Keep the right half clear. 2000 x 1291 px recommended."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile scene",
+      "info": "Leave empty to use the tall holiday scene. Keep the top half clear."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Scene alt text",
+      "default": "SmartMouth Dry Mouth mints, Original Single Packs and toothpaste by a Christmas tree with holiday lights"
+    },
+    {
+      "type": "image_picker",
+      "id": "headline_image",
+      "label": "Headline art",
+      "info": "Leave empty to use the 'Save over 50% on extras' art. Transparent PNG or WebP."
+    },
+    {
+      "type": "text",
+      "id": "headline_alt",
+      "label": "Headline text",
+      "info": "What the headline art says. Read by screen readers and search engines.",
+      "default": "Save over 50% on extras"
+    },
+    {
+      "type": "header",
+      "content": "Offer card"
+    },
+    {
+      "type": "textarea",
+      "id": "card_text",
+      "label": "Text",
+      "default": "Get the travel pack for $10\nwhen you buy 2 rinses."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the Rinses collection."
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card color",
+      "default": "#026F3A"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#026F3A"
+    },
+    {
+      "type": "header",
+      "content": "Price badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show price badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_price",
+      "label": "Price",
+      "default": "$10"
+    },
+    {
+      "type": "text",
+      "id": "badge_note",
+      "label": "Crossed-out value",
+      "default": "$21 value"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Price color",
+      "default": "#026F3A"
+    },
+    {
+      "type": "color",
+      "id": "badge_note_color",
+      "label": "Crossed-out value color",
+      "default": "#84B69E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Holiday Hero"
+    }
+  ]
+}
+{% endschema %}
