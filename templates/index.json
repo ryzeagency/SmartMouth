@@ -11,7 +11,9 @@
   "sections": {
     "holiday_2026_hero": {
       "type": "holiday-2026-hero",
-      "settings": {}
+      "settings": {
+        "show_strip": false
+      }
     },
     "bf_2026_home_hero": {
       "type": "bf-2026-home-hero",

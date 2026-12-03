@@ -29,6 +29,8 @@
         "auto_rotate": false,
         "change_slides_speed": 5,
         "color_scheme": "scheme-3",
+        "background_gradient_override": "linear-gradient(180deg, rgba(1, 105, 51, 1), rgba(1, 58, 27, 1) 100%)",
+        "text_color_override": "#ffffff",
         "show_line_separator": true,
         "show_social": false,
         "enable_country_selector": false,

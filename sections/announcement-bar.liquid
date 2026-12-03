@@ -22,6 +22,15 @@
 .announcement-bar-section .page-width {
     max-width: 100% !important;
 }
+{%- if section.settings.background_gradient_override != blank %}
+  {%- assign bar_text = section.settings.text_color_override %}
+  /* Gradient set on this section only; the color scheme stays untouched for other sections. */
+  #shopify-section-{{ section.id }} .utility-bar {
+    --gradient-background: {{ section.settings.background_gradient_override }};
+    --color-foreground: {{ bar_text.red }}, {{ bar_text.green }}, {{ bar_text.blue }};
+    background: {{ section.settings.background_gradient_override }};
+  }
+{%- endif %}
 </style>
 
 <div
@@ -177,6 +186,18 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "color_background",
+      "id": "background_gradient_override",
+      "label": "Background gradient",
+      "info": "Optional. Overrides the color scheme's background on this bar only."
+    },
+    {
+      "type": "color",
+      "id": "text_color_override",
+      "label": "Text color with the gradient",
+      "default": "#FFFFFF"
+    },
     {
       "type": "checkbox",
       "id": "auto_rotate",
