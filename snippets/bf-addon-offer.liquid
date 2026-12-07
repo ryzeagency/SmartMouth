@@ -1,5 +1,5 @@
 {%- comment -%}
-  Black Friday $10 add-on offer.
+  $10 add-on offer (Black Friday, now the Holiday Sale).
 
   When the cart has at least `bf_min_rinses` one-time-purchase items from the
   `bf_collection_handle` collection, the customer is offered the add-on product
@@ -10,7 +10,7 @@
     and the add-on is not in the cart.
 
   The price drop itself comes from the automatic "Black Friday Promotion"
-  discount in Shopify admin (buy 2 from Rinses, get the add-on $10.97 off).
+  discount in Shopify admin, still used for the Holiday Sale (buy 2 from Rinses, get the add-on $10.97 off).
   This snippet only shows the offer. Keep the dates and quantities below in
   step with that discount.
 
@@ -29,10 +29,11 @@
   # Price the customer pays after the automatic discount, in cents.
   assign bf_offer_price = 1000
   # The offer shows from bf_starts_at until just before bf_ends_at (US Eastern).
-  assign bf_starts_at = '2026-11-16T00:00:00-05:00'
-  assign bf_ends_at = '2026-12-01T00:00:00-05:00'
+  # Black Friday ran 2026-11-16 to 2026-12-01. Holiday Sale from 2026-12-07.
+  assign bf_starts_at = '2026-12-07T00:00:00-05:00'
+  assign bf_ends_at = '2027-01-01T00:00:00-05:00'
 
-  assign bf_eyebrow = 'Black Friday deal unlocked'
+  assign bf_eyebrow = 'Holiday deal unlocked'
   assign bf_heading = 'Add the extras for $10'
   assign bf_body = 'Anti-Cavity + Zinc Toothpaste, Dry Mouth Mints and a travel pack.'
 
@@ -289,7 +290,7 @@
       <p class="bf-addon-modal__body">{{ bf_body }}</p>
       <p class="bf-addon__price">
         <s><span class="visually-hidden">Regular price </span>{{ bf_variant.price | money }}</s>
-        <strong><span class="visually-hidden">Black Friday price </span>{{ bf_offer_label }}</strong>
+        <strong><span class="visually-hidden">Sale price </span>{{ bf_offer_label }}</strong>
       </p>
       <button type="button" class="button" data-bf-addon-add>Add to cart for {{ bf_offer_label }}</button>
       <button type="button" class="bf-addon-modal__decline" data-bf-addon-close>No thanks</button>
