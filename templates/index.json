@@ -12,7 +12,27 @@
     "holiday_2026_hero": {
       "type": "holiday-2026-hero",
       "settings": {
-        "show_strip": false
+        "show_strip": false,
+        "strip_show_mobile": false,
+        "strip_text": "Holiday sale: buy any 2 rinses, add the travel pack for $10.",
+        "strip_color_top": "#016933",
+        "strip_color_bottom": "#013a1b",
+        "strip_text_color": "#ffffff",
+        "image_alt": "SmartMouth Dry Mouth mints, Original Single Packs and toothpaste by a Christmas tree with holiday lights",
+        "headline_alt": "Save over 50% on extras",
+        "card_text": "Get the travel pack for $10\nwhen you buy 2 rinses.",
+        "button_label": "Shop now",
+        "button_link": "",
+        "card_color": "#026f3a",
+        "card_text_color": "#ffffff",
+        "button_color": "#ffffff",
+        "button_text_color": "#026f3a",
+        "show_badge": true,
+        "badge_price": "$10",
+        "badge_note": "$21 value",
+        "badge_color": "#ffffff",
+        "badge_text_color": "#026f3a",
+        "badge_note_color": "#84b69e"
       }
     },
     "bf_2026_home_hero": {
@@ -235,7 +255,6 @@
         "product_card_KgNVri",
         "product_card_JgCrJF"
       ],
-      "disabled": true,
       "name": "Home Full System",
       "settings": {
         "eyebrow": "",
