@@ -190,11 +190,11 @@
             "category": "",
             "title": "Morning & Night Routine",
             "description": "<p><em>Start strong and wind down right with two everyday essentials.</em></p>",
-            "original_price_text": "$27.98",
-            "price_text": "$26.58",
+            "original_price_text": "",
+            "price_text": "",
             "button_label": "SHOP MORNING & NIGHT ROUTINE",
             "add_to_cart_on_click": false,
-            "link": "shopify://products/morning-night-routine"
+            "link": ""
           }
         },
         "product_card_KgNVri": {
@@ -206,11 +206,11 @@
             "category": "",
             "title": "Dry Mouth Relief Kit",
             "description": "<p><em>Target dry mouth day and night with this bestselling pair.</em></p>",
-            "original_price_text": "$19.97",
-            "price_text": "$18.97",
+            "original_price_text": "",
+            "price_text": "",
             "button_label": "SHOP DRY MOUTH RELIEF KIT",
             "add_to_cart_on_click": false,
-            "link": "shopify://products/dry-mouth-relief-kit"
+            "link": ""
           }
         },
         "product_card_JgCrJF": {
@@ -222,11 +222,11 @@
             "category": "",
             "title": "Daily Oral Care Duo",
             "description": "<p><em>Everything you need for a fresher, more complete oral care routine.</em></p>",
-            "original_price_text": "$21.78",
-            "price_text": "$20.69",
+            "original_price_text": "",
+            "price_text": "",
             "button_label": "SHOP DAILY ORAL CARE DUO",
             "add_to_cart_on_click": false,
-            "link": "shopify://products/daily-oral-care-duo"
+            "link": ""
           }
         }
       },
@@ -235,7 +235,6 @@
         "product_card_KgNVri",
         "product_card_JgCrJF"
       ],
-      "disabled": true,
       "name": "Home Full System",
       "settings": {
         "eyebrow": "",
