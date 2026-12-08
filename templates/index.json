@@ -204,7 +204,7 @@
         "product_card_rUjGqH": {
           "type": "product_card",
           "settings": {
-            "product": "morning-night-routine",
+            "product": "morning-night-routine-1",
             "custom_image": "shopify://shop_images/SMT_-_Morning_Night_Bundle.png",
             "image_alt": "",
             "category": "",
@@ -220,7 +220,7 @@
         "product_card_KgNVri": {
           "type": "product_card",
           "settings": {
-            "product": "dry-mouth-relief-kit",
+            "product": "dry-mouth-relief-kit-1",
             "custom_image": "shopify://shop_images/drymouthkit.webp",
             "image_alt": "",
             "category": "",
