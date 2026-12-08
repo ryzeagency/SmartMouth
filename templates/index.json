@@ -204,7 +204,7 @@
         "product_card_rUjGqH": {
           "type": "product_card",
           "settings": {
-            "product": "morning-night-routine",
+            "product": "morning-night-routine-1",
             "custom_image": "shopify://shop_images/SMT_-_Morning_Night_Bundle.png",
             "image_alt": "",
             "category": "",
@@ -220,7 +220,7 @@
         "product_card_KgNVri": {
           "type": "product_card",
           "settings": {
-            "product": "dry-mouth-relief-kit",
+            "product": "dry-mouth-relief-kit-1",
             "custom_image": "shopify://shop_images/drymouthkit.webp",
             "image_alt": "",
             "category": "",
@@ -236,15 +236,15 @@
         "product_card_JgCrJF": {
           "type": "product_card",
           "settings": {
-            "product": "daily-oral-care-duo",
-            "custom_image": "shopify://shop_images/SMT-_Original_Bundle.png",
+            "product": "complete-oral-care-set",
+            "custom_image": "",
             "image_alt": "",
             "category": "",
-            "title": "Daily Oral Care Duo",
+            "title": "",
             "description": "<p><em>Everything you need for a fresher, more complete oral care routine.</em></p>",
             "original_price_text": "",
             "price_text": "",
-            "button_label": "SHOP DAILY ORAL CARE DUO",
+            "button_label": "SHOP COMPLETE ORAL CARE SET",
             "add_to_cart_on_click": false,
             "link": ""
           }
