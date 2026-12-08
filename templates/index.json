@@ -282,6 +282,28 @@
         "button_text_color": "#ffffff"
       }
     },
+    "smt_home_revamp_find_your_rinse_zhddc7": {
+      "type": "smt-home-revamp-find-your-rinse",
+      "name": "Find Your Rinse",
+      "settings": {
+        "image": "shopify://shop_images/SmartMouth_Gif_V2.gif",
+        "image_alt": "SmartMouth Original mouthwash",
+        "top_overflow": 7.5,
+        "bottom_overflow": 6,
+        "heading": "Find your rinse",
+        "subheading": "Not sure which SmartMouth formula is right for you?",
+        "copy": "<p>Answer 5 quick questions — get a personalized recommendation in 60 seconds</p>",
+        "button_label": "TAKE THE QUIZ",
+        "button_link": "shopify://pages/find-your-rinse",
+        "background_color": "#b9ddcf",
+        "circle_color": "#7db99d",
+        "text_color": "#062342",
+        "title_background": "#008244",
+        "title_color": "#ffffff",
+        "button_color": "#ff7600",
+        "button_text_color": "#ffffff"
+      }
+    },
     "smt_home_revamp_reason_to_pour_ifexUk": {
       "type": "smt-home-revamp-reason-to-pour",
       "blocks": {
@@ -356,28 +378,6 @@
         "text_color": "#062342",
         "accent_color": "#8fd7cd",
         "link_color": "#1f568d"
-      }
-    },
-    "smt_home_revamp_find_your_rinse_zhddc7": {
-      "type": "smt-home-revamp-find-your-rinse",
-      "name": "Find Your Rinse",
-      "settings": {
-        "image": "shopify://shop_images/SmartMouth_Gif_V2.gif",
-        "image_alt": "SmartMouth Original mouthwash",
-        "top_overflow": 7.5,
-        "bottom_overflow": 6,
-        "heading": "Find your rinse",
-        "subheading": "Not sure which SmartMouth formula is right for you?",
-        "copy": "<p>Answer 5 quick questions — get a personalized recommendation in 60 seconds</p>",
-        "button_label": "TAKE THE QUIZ",
-        "button_link": "shopify://pages/find-your-rinse",
-        "background_color": "#b9ddcf",
-        "circle_color": "#7db99d",
-        "text_color": "#062342",
-        "title_background": "#008244",
-        "title_color": "#ffffff",
-        "button_color": "#ff7600",
-        "button_text_color": "#ffffff"
       }
     },
     "smt_home_revamp_smart_zinc_gYfGTQ": {
@@ -772,8 +772,8 @@
     "smt_home_revamp_hero_bgbExK",
     "smt_home_revamp_logo_marquee_k3xkz8",
     "home_revamp_full_system_YQg9DH",
-    "smt_home_revamp_reason_to_pour_ifexUk",
     "smt_home_revamp_find_your_rinse_zhddc7",
+    "smt_home_revamp_reason_to_pour_ifexUk",
     "smt_home_revamp_smart_zinc_gYfGTQ",
     "smt_home_revamp_how_smartmouth_works_Yawt8z",
     "home_revamp_full_system_KXaLkT",
