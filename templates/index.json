@@ -237,7 +237,7 @@
           "type": "product_card",
           "settings": {
             "product": "complete-oral-care-set",
-            "custom_image": "",
+            "custom_image": "shopify://shop_images/Complete_Oral_Care.png",
             "image_alt": "",
             "category": "",
             "title": "",
