@@ -291,7 +291,7 @@ html { scroll-behavior: smooth; }
 .smf-together img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
 /* Sisters' polaroids: each photo keeps its own shape (the album rules above crop to 4:5). */
 .smf-album--sisters { margin-top: 64px; }
-.smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1.35fr 1fr; }
+.smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1.35fr; max-width: 760px; margin-inline: auto; }
 .smf-album--sisters .smf-album__grid .smf-polaroid:nth-child(n) img { aspect-ratio: auto; object-position: 50% 50%; }
 .smf-cta-row { margin-top: 48px; text-align: center; }
 
@@ -343,7 +343,7 @@ html { scroll-behavior: smooth; }
 
 .smf-record { margin-top: 34px; }
 
-/* ---------- Video (portrait 9:16, centred) ---------- */
+/* ---------- Video (landscape 16:9, centred) ---------- */
 .smf-video {
   display: flex;
   justify-content: center;
@@ -351,16 +351,15 @@ html { scroll-behavior: smooth; }
 }
 .smf-video video {
   display: block;
-  width: auto;
-  height: min(72vh, 680px);
-  max-width: 100%;
-  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 20px;
   background: #000;
   box-shadow: 0 18px 40px rgba(6, 35, 66, .18);
 }
 @media (max-width: 560px) {
-  .smf-video video { width: 100%; height: auto; }
 }
 
 /* ---------- Range ---------- */
@@ -401,7 +400,7 @@ html { scroll-behavior: smooth; }
 .smf-close .smf-copy { font-size: 18px; line-height: 1.7; }
 .smf-close .smf-btn { margin-top: 32px; box-shadow: 0 5px 0 rgba(0, 0, 0, .18); }
 .smf-close__img { border-radius: 20px; overflow: hidden; }
-.smf-close__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; }
+.smf-close__img img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
 .smf-close figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: #fff; }
 .smf-close figcaption span { font-weight: 400; opacity: .8; }
 
@@ -452,8 +451,7 @@ html { scroll-behavior: smooth; }
   .smf-portrait { margin-top: 0; }
   .smf-album__grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .smf-album__grid .smf-polaroid:first-child img { aspect-ratio: 4 / 5; }
-  .smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1fr; }
-  .smf-album--sisters .smf-polaroid:nth-child(2) { grid-column: 1 / -1; order: -1; }
+  .smf-album--sisters .smf-album__grid { grid-template-columns: 1fr; max-width: 420px; }
   .smf-grid3 { grid-template-columns: 1fr; }
   .smf-band ol { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .smf-close__img { max-width: 520px; }
@@ -643,9 +641,6 @@ html { scroll-behavior: smooth; }
             <figure class="smf-polaroid">
               <img src="{{ 'founders-sisters-1998.webp' | asset_url }}" alt="Anna and Haley as children, reading a book at bedtime" width="872" height="654" loading="lazy">
             </figure>
-            <figure class="smf-polaroid">
-              <img src="{{ 'founders-sisters-italy.webp' | asset_url }}" alt="Anna and Haley together on a cobblestone street" width="720" height="900" loading="lazy">
-            </figure>
           </div>
         </div>
 
@@ -739,9 +734,9 @@ html { scroll-behavior: smooth; }
     </section>
 
     <!-- ========== Founder video ==========
-         Anna and Haley's intro video, streamed from Shopify's CDN (not stored in the theme).
+         Anna and Haley's video, streamed from Shopify's CDN (not stored in the theme).
          Safari and iPhone play the adaptive stream (.m3u8); other browsers play the 720p MP4.
-         Both are Shopify's web copies of the original .mov upload (HEVC, which many browsers can't play). -->
+         Both are Shopify's web copies of the original upload (193 MB, too heavy to serve directly). -->
     <section class="smf-sec smf-sec--sky" id="video" aria-labelledby="smf-video-title">
       <div class="smf-wrap">
         <div class="smf-center">
@@ -752,15 +747,14 @@ html { scroll-behavior: smooth; }
           <video
             controls
             playsinline
-            preload="none"
-            width="1080"
-            height="1920"
-            poster="{{ 'founders-video-poster.webp' | asset_url }}"
+            preload="metadata"
+            width="1920"
+            height="1080"
             aria-label="Anna and Haley introduce SmartMouth and its family story"
           >
-            <source src="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.m3u8" type="application/vnd.apple.mpegurl">
-            <source src="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.HD-720p-4.5Mbps-102613667.mp4" type="video/mp4">
-            <p>Your browser can’t play this video. <a href="https://cdn.shopify.com/videos/c/vp/c1e28d3d8e7e4660b89eb35da5b51a6c/c1e28d3d8e7e4660b89eb35da5b51a6c.HD-720p-4.5Mbps-102613667.mp4">Watch it here</a>.</p>
+            <source src="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.m3u8" type="application/vnd.apple.mpegurl">
+            <source src="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.HD-720p-4.5Mbps-104582935.mp4#t=0.1" type="video/mp4">
+            <p>Your browser can’t play this video. <a href="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.HD-720p-4.5Mbps-104582935.mp4">Watch it here</a>.</p>
           </video>
         </div>
       </div>
@@ -794,9 +788,16 @@ html { scroll-behavior: smooth; }
         </div>
         <figure>
           <div class="smf-close__img">
-            <img src="{{ 'founders-summit-shelf.webp' | asset_url }}" alt="SmartMouth Original, Clinical and Dry Mouth products on a shelf" width="932" height="700" loading="lazy">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0888/4578/files/Complete_Oral_Care.png?v=1796751135&width=900"
+              srcset="https://cdn.shopify.com/s/files/1/0888/4578/files/Complete_Oral_Care.png?v=1796751135&width=600 600w, https://cdn.shopify.com/s/files/1/0888/4578/files/Complete_Oral_Care.png?v=1796751135&width=900 900w, https://cdn.shopify.com/s/files/1/0888/4578/files/Complete_Oral_Care.png?v=1796751135&width=1254 1254w"
+              sizes="(max-width: 900px) 90vw, 520px"
+              alt="SmartMouth Morning and Evening mouthwashes, Dry Mouth mints, toothpaste and Original single packs on a bathroom counter"
+              width="1254"
+              height="1254"
+              loading="lazy"
+            >
           </div>
-          <figcaption>SmartMouth on the shelf at the Men’s Grooming Summit, October 2026. <span>Photo: Eryc Perez de Tagle.</span></figcaption>
         </figure>
       </div>
     </section>
