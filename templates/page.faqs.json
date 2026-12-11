@@ -222,7 +222,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Which SmartMouth™ rinse is right for me?",
-            "answer": "<p>Compare all SmartMouth™ rinses in the chart below to find the right formula for your needs.</p>",
+            "answer": "<p>Answer 5 quick questions — get a personalized recommendation in 60 seconds. <a href=\"https://smartmouth.com/pages/find-your-rinse\" target=\"_blank\" title=\"https://smartmouth.com/pages/find-your-rinse\">TAKE THE QUIZ</a></p>",
             "answer_image_alt": "SmartMouth rinse comparison chart"
           }
         },
