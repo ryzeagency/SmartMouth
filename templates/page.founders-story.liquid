@@ -293,7 +293,6 @@ html { scroll-behavior: smooth; }
 .smf-album--sisters { margin-top: 64px; }
 .smf-album--sisters .smf-album__grid { grid-template-columns: 1fr 1.35fr; max-width: 760px; margin-inline: auto; }
 .smf-album--sisters .smf-album__grid .smf-polaroid:nth-child(n) img { aspect-ratio: auto; object-position: 50% 50%; }
-.smf-cta-row { margin-top: 48px; text-align: center; }
 
 /* ---------- Cards (science, studies, record) ---------- */
 .smf-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -633,7 +632,6 @@ html { scroll-behavior: smooth; }
         </div>
 
         <div class="smf-album smf-album--sisters">
-          <p class="smf-eyebrow">Growing up</p>
           <div class="smf-album__grid">
             <figure class="smf-polaroid">
               <img src="{{ 'founders-sisters-growing-up.webp' | asset_url }}" alt="Anna and Haley as little girls in matching red plaid dresses" width="634" height="794" loading="lazy">
@@ -642,10 +640,6 @@ html { scroll-behavior: smooth; }
               <img src="{{ 'founders-sisters-1998.webp' | asset_url }}" alt="Anna and Haley as children, reading a book at bedtime" width="872" height="654" loading="lazy">
             </figure>
           </div>
-        </div>
-
-        <div class="smf-cta-row">
-          <a class="smf-btn" href="/collections/all">Shop the range</a>
         </div>
       </div>
     </section>
@@ -750,16 +744,22 @@ html { scroll-behavior: smooth; }
             preload="metadata"
             width="1920"
             height="1080"
+            poster="{{ 'founders-video-poster-anna-haley.jpg' | asset_url }}"
             aria-label="Anna and Haley introduce SmartMouth and its family story"
           >
             <source src="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.m3u8" type="application/vnd.apple.mpegurl">
-            <source src="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.HD-720p-4.5Mbps-104582935.mp4#t=0.1" type="video/mp4">
+            <source src="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.HD-720p-4.5Mbps-104582935.mp4" type="video/mp4">
             <p>Your browser can’t play this video. <a href="https://cdn.shopify.com/videos/c/vp/8124f3075e814f739b870769db32bf52/8124f3075e814f739b870769db32bf52.HD-720p-4.5Mbps-104582935.mp4">Watch it here</a>.</p>
           </video>
         </div>
       </div>
     </section>
 
+    {% comment %}
+      Hidden: "The range / Find your rinse" repeated the Find your rinse button in the closing section right below.
+      Remove this comment wrapper to bring it back.
+    {% endcomment %}
+    {% comment %}
     <!-- ========== Find your rinse ========== -->
     <section class="smf-sec smf-sec--white smf-range" id="range" aria-labelledby="smf-range-title">
       <div class="smf-wrap smf-center">
@@ -774,6 +774,7 @@ html { scroll-behavior: smooth; }
         <a class="smf-btn" href="/pages/find-your-rinse">Find your rinse</a>
       </div>
     </section>
+    {% endcomment %}
 
     <!-- ========== Closing ========== -->
     <section class="smf-close" aria-labelledby="smf-close-title">
