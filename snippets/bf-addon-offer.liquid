@@ -8,6 +8,8 @@
     (assets/bf-addon-offer.js), and
   - a card with an "Add" button at the top of the cart drawer, for as long as they qualify
     and the add-on is not in the cart.
+  With one rinse (and no add-on) in the cart, the drawer shows a nudge to add
+  a second rinse instead.
 
   The price drop itself comes from the automatic "Black Friday Promotion"
   discount in Shopify admin, still used for the Holiday Sale (buy 2 from Rinses, get the add-on $10.97 off).
@@ -257,6 +259,17 @@
       color: #062342;
       background: #FFF4E5;
     }
+
+    .cart-drawer__bf-addon-note--nudge {
+      border: 1.5px dashed #008244;
+      background: #F1FAF5;
+    }
+
+    .cart-drawer__bf-addon-note a {
+      font-weight: 700;
+      color: #008244;
+      text-decoration: underline;
+    }
   </style>
 
   <script>
@@ -342,6 +355,11 @@
       <button type="button" class="button" data-bf-addon-add>Add for {{ bf_offer_label }}</button>
       <p class="bf-addon__error" role="alert" hidden></p>
     </div>
+  {%- elsif bf_addon_qty == 0 and bf_rinses_needed == 1 -%}
+    {%- comment -%} One rinse in the cart: nudge toward the second one that unlocks the offer. {%- endcomment -%}
+    <p class="cart-drawer__bf-addon-note cart-drawer__bf-addon-note--nudge" role="status">
+      You’re so close… <a href="{{ bf_collection.url }}">add 1 more rinse</a> and unlock the travel pack for $10 off
+    </p>
   {%- elsif bf_addon_qty > 0 and bf_rinses_needed > 0 -%}
     <p class="cart-drawer__bf-addon-note" role="status">
       Add {{ bf_rinses_needed }} more
