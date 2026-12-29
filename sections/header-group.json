@@ -13,10 +13,17 @@
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
-      "disabled": true,
       "blocks": {
+        "announcement_new_year": {
+          "type": "announcement",
+          "settings": {
+            "text": "New Year, No Bad Breath: free Dry Mouth mints with one-time orders of $30+, through Jan 1",
+            "link": "shopify://collections/all"
+          }
+        },
         "announcement_pLUxBP": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Green Monday: free shipping on every one-time order today, no minimum",
             "link": ""
@@ -24,6 +31,7 @@
         },
         "announcement-bar-0": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Holiday Sale: Buy any 2 rinses, add toothpaste, mints and a travel pack for $10.",
             "link": "shopify://collections/rinses"
@@ -31,10 +39,12 @@
         }
       },
       "block_order": [
+        "announcement_new_year",
         "announcement_pLUxBP",
         "announcement-bar-0"
       ],
       "settings": {
+        "show_until": "2027-01-02T00:00:00-05:00",
         "background_gradient_override": "linear-gradient(180deg, rgba(1, 105, 51, 1), rgba(1, 58, 27, 1) 100%)",
         "text_color_override": "#ffffff",
         "auto_rotate": false,

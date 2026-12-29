@@ -40,12 +40,24 @@
 
   Set auto_add_enabled to false to turn it off. While off, nothing is
   added, and any item the script added earlier is removed from carts.
+
+  Now running: "New Year, No Bad Breath", free Dry Mouth mints on
+  one-time orders of $30 or more, Dec 29, 2026 through Jan 1, 2027 (ET).
+  The NYEFRESH discount code in Shopify admin makes the mints free; the
+  script applies it and never leaves the mints in the cart at full
+  price. Keep the threshold and dates in step with that discount.
+  The matching announcement bar is in sections/header-group.json.
   ================================================================
 {%- endcomment -%}
 {%- liquid
-  assign auto_add_enabled = false
-  assign auto_add_product_handle = 'smartmouthtm-anti-cavity-zinc-toothpaste-34oz'
-  assign auto_add_threshold = 5000
+  assign auto_add_enabled = true
+  assign auto_add_product_handle = 'smartmouthtm-dry-mouth-dual-action-mints'
+  assign auto_add_threshold = 3000
+  assign auto_add_discount_code = 'NYEFRESH'
+  assign auto_add_one_time_only = true
+  # Runs from auto_add_starts_at until just before auto_add_ends_at (US Eastern).
+  assign auto_add_starts_at = '2026-12-29T00:00:00-05:00'
+  assign auto_add_ends_at = '2027-01-02T00:00:00-05:00'
 
   assign auto_add_variant = all_products[auto_add_product_handle].selected_or_first_available_variant
 -%}
@@ -55,9 +67,19 @@
       enabled: {% if auto_add_enabled and auto_add_variant.available %}true{% else %}false{% endif %},
       variantId: {{ auto_add_variant.id | json }},
       threshold: {{ auto_add_threshold | json }},
+      discountCode: {{ auto_add_discount_code | json }},
+      oneTimeOnly: {{ auto_add_one_time_only | json }},
+      startsAt: {{ auto_add_starts_at | date: '%s' | times: 1000 | json }},
+      endsAt: {{ auto_add_ends_at | date: '%s' | times: 1000 | json }},
     };
   </script>
   <script src="{{ 'cart-auto-add.js' | asset_url }}" defer="defer"></script>
+  <style>
+    /* Only one auto-added item is free, so its quantity can't be changed (it can be removed). */
+    .cart-item--auto-added quantity-input {
+      display: none;
+    }
+  </style>
 {%- endif -%}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
@@ -319,7 +341,7 @@
 {% endcomment %}
                       <tr
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
-                        class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
+                        class="cart-item{% if item.properties['_auto_added'] %} cart-item--auto-added{% endif %}{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
                         role="row"
                         {% if item.parent_relationship.parent != null %}
                           aria-label="{{- 'products.product.nested_label' | t: title: item.product.title, parent_title: item.parent_relationship.parent.title | escape -}}"

@@ -1,3 +1,15 @@
+{%- liquid
+  # Optional end date: the bar hides itself after it (always shown in the theme editor).
+  assign bar_expired = false
+  if section.settings.show_until != blank and request.design_mode == false
+    assign bar_now = 'now' | date: '%s' | plus: 0
+    assign bar_until = section.settings.show_until | date: '%s' | plus: 0
+    if bar_until > 0 and bar_now >= bar_until
+      assign bar_expired = true
+    endif
+  endif
+-%}
+{%- unless bar_expired -%}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 
@@ -176,6 +188,7 @@
     </div>
   </div>
 </div>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -186,6 +199,12 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "show_until",
+      "label": "Hide the bar after",
+      "info": "Optional. Date, time and timezone, for example 2027-01-02T00:00:00-05:00. Clear it to keep the bar showing."
+    },
     {
       "type": "color_background",
       "id": "background_gradient_override",
