@@ -11,6 +11,7 @@
   "sections": {
     "holiday_2026_hero": {
       "type": "holiday-2026-hero",
+      "disabled": true,
       "settings": {
         "show_strip": false,
         "strip_show_mobile": false,
@@ -110,7 +111,6 @@
     },
     "smt_home_revamp_hero_bgbExK": {
       "type": "smt-home-revamp-hero",
-      "disabled": true,
       "name": "Home Revamp Hero",
       "settings": {
         "image": "shopify://shop_images/smt-revamp-hero-bg.webp",
