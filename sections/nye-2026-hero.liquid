@@ -1,0 +1,287 @@
+{%- comment -%}
+  New Year 2026 homepage hero ("Bad Breath, Pack Your Bags.").
+  The free mints offer it advertises runs through Jan 1, 2027: snippets/cart-drawer.liquid
+  adds the mints, sections/header-group.json holds the matching announcement bar.
+
+  "Hide after" takes this hero down by itself. The regular homepage hero has a matching
+  "Show from" setting, so it comes back at the same moment. Keep the two dates the same.
+
+  Sizes are in container units (cqw), so the text scales with the scene the way the
+  mockup does. Without uploaded images it uses the theme assets nye-2026-hero-*.webp.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  # Always shown in the theme editor, even after the end date.
+  assign expired = false
+  if s.show_until != blank and request.design_mode == false
+    assign now_ts = 'now' | date: '%s' | plus: 0
+    assign until_ts = s.show_until | date: '%s' | plus: 0
+    if until_ts > 0 and now_ts >= until_ts
+      assign expired = true
+    endif
+  endif
+
+  assign link = s.button_link | default: routes.all_products_collection_url
+  assign hero_font = settings.type_header_font
+-%}
+
+{%- unless expired -%}
+<style>
+  {{ hero_font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
+  {{ hero_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+
+  .nyh {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    font-family: {{ hero_font.family }}, {{ hero_font.fallback_families }};
+    color: {{ s.text_color }};
+    background: #c9f3ee;
+  }
+
+  /* Slightly shorter than the 16:9 artwork: empty wall and table are trimmed. */
+  .nyh__stage {
+    position: relative;
+    aspect-ratio: 2000 / 925;
+  }
+
+  .nyh__bg img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 69%;
+  }
+
+  .nyh__content {
+    position: absolute;
+    top: 7.6cqw;
+    left: 5.2cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nyh .nyh__title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 4.75cqw;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: inherit;
+  }
+
+  .nyh .nyh__text {
+    margin: .9cqw 0 0;
+    font-size: max(15px, 2.15cqw);
+    line-height: 1.3;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: inherit;
+  }
+
+  .nyh .nyh__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 15.6cqw;
+    min-height: max(44px, 4.8cqw);
+    margin-top: 2.2cqw;
+    padding: 0 2.4cqw;
+    border-radius: 999px;
+    font-size: max(15px, 1.9cqw);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-decoration: none;
+    color: {{ s.button_text_color }};
+    background: {{ s.button_color }};
+    transition: transform .15s ease;
+  }
+
+  .nyh .nyh__btn:hover,
+  .nyh .nyh__btn:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .nyh .nyh__btn:focus-visible {
+    outline: 3px solid {{ s.text_color }};
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .nyh__stage {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Fills the clear area above the bottles. */
+    .nyh__content {
+      top: 0;
+      left: 0;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 51cqw;
+      padding-top: 3cqw;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .nyh .nyh__title {
+      font-size: 8.4cqw;
+      line-height: 1.08;
+    }
+
+    .nyh .nyh__text {
+      margin-top: 1.8cqw;
+      font-size: 4.1cqw;
+    }
+
+    .nyh .nyh__btn {
+      min-width: 32cqw;
+      min-height: 44px;
+      margin-top: 2.8cqw;
+      padding: 0 6cqw;
+      font-size: max(15px, 3.6cqw);
+    }
+  }
+</style>
+
+<section class="nyh" aria-labelledby="NyeHero-{{ section.id }}">
+  <div class="nyh__stage">
+    <picture class="nyh__bg">
+      {%- if s.mobile_image != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ s.mobile_image | image_url: width: 900 }} 900w, {{ s.mobile_image | image_url: width: 1500 }} 1500w"
+          sizes="100vw"
+        >
+      {%- else -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ 'nye-2026-hero-mobile-900.webp' | asset_url }} 900w, {{ 'nye-2026-hero-mobile.webp' | asset_url }} 1500w"
+          sizes="100vw"
+        >
+      {%- endif -%}
+      <img
+        {% if s.desktop_image != blank %}
+          src="{{ s.desktop_image | image_url: width: 2000 }}"
+          srcset="{{ s.desktop_image | image_url: width: 1200 }} 1200w, {{ s.desktop_image | image_url: width: 2000 }} 2000w, {{ s.desktop_image | image_url: width: 3000 }} 3000w"
+          sizes="100vw"
+        {% else %}
+          src="{{ 'nye-2026-hero-desktop.webp' | asset_url }}"
+        {% endif %}
+        width="2000"
+        height="1125"
+        alt="{{ s.image_alt | escape }}"
+        fetchpriority="high"
+      >
+    </picture>
+
+    <div class="nyh__content">
+      <h1 class="nyh__title" id="NyeHero-{{ section.id }}">{{ s.heading | escape | newline_to_br }}</h1>
+      {%- if s.text != blank -%}
+        <p class="nyh__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="nyh__btn" href="{{ link }}">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "New Year Hero",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "show_until",
+      "label": "Hide after",
+      "info": "Date, time and timezone, for example 2027-01-02T00:00:00-05:00. Clear it to keep the hero showing. Use the same date in the regular hero's 'Show from'."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop scene, without text",
+      "info": "Leave empty to use the New Year scene. 16:9, at least 2000 px wide."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile scene, without text",
+      "info": "Leave empty to use the New Year scene. 4:5, at least 1500 px wide."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "SmartMouth Dry Mouth mints with Morning and Evening rinses, and a worried germ leaving with a suitcase"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bad Breath,\nPack Your Bags."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Free mints on orders $30+"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to all products."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#1D496C"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#62E6AC"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#1D496C"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Year Hero"
+    }
+  ]
+}
+{% endschema %}

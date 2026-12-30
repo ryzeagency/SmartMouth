@@ -1,3 +1,15 @@
+{%- liquid
+  # Optional start date: hidden until then, while a campaign hero runs (always shown in the theme editor).
+  assign hero_waiting = false
+  if section.settings.show_from != blank and request.design_mode == false
+    assign hero_now = 'now' | date: '%s' | plus: 0
+    assign hero_from = section.settings.show_from | date: '%s' | plus: 0
+    if hero_now < hero_from
+      assign hero_waiting = true
+    endif
+  endif
+-%}
+{%- unless hero_waiting -%}
 {% liquid
   assign hero_link = section.settings.button_link | default: '/pages/find-your-rinse'
   assign has_background_video = false
@@ -392,6 +404,7 @@
     }
   }
 </style>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -399,6 +412,12 @@
   "tag": "section",
   "class": "section section-home-revamp-hero",
   "settings": [
+    {
+      "type": "text",
+      "id": "show_from",
+      "label": "Show from",
+      "info": "Optional. Hides this hero until a date, for example 2027-01-02T00:00:00-05:00, while a campaign hero runs. Clear it to always show the hero."
+    },
     { "type": "header", "content": "Media" },
     { "type": "image_picker", "id": "image", "label": "Background image" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile background image" },

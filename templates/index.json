@@ -9,6 +9,20 @@
  */
 {
   "sections": {
+    "nye_2026_hero": {
+      "type": "nye-2026-hero",
+      "settings": {
+        "show_until": "2027-01-02T00:00:00-05:00",
+        "image_alt": "SmartMouth Dry Mouth mints with Morning and Evening rinses, and a worried germ leaving with a suitcase",
+        "heading": "Bad Breath,\nPack Your Bags.",
+        "text": "Free mints on orders $30+",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "text_color": "#1d496c",
+        "button_color": "#62e6ac",
+        "button_text_color": "#1d496c"
+      }
+    },
     "holiday_2026_hero": {
       "type": "holiday-2026-hero",
       "disabled": true,
@@ -113,6 +127,7 @@
       "type": "smt-home-revamp-hero",
       "name": "Home Revamp Hero",
       "settings": {
+        "show_from": "2027-01-02T00:00:00-05:00",
         "image": "shopify://shop_images/smt-revamp-hero-bg.webp",
         "video": "shopify://files/videos/hf_20260622_194813_3b0a0eaa-1282-40f5-9411-1877191ef375.mp4",
         "mobile_video": "shopify://files/videos/mobile bannerlarge.mp4",
@@ -766,6 +781,7 @@
     }
   },
   "order": [
+    "nye_2026_hero",
     "holiday_2026_hero",
     "bf_2026_home_hero",
     "smt_promo_hero_4NAt96",
