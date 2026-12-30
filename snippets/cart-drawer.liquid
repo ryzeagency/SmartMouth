@@ -42,7 +42,8 @@
   added, and any item the script added earlier is removed from carts.
 
   Now running: "New Year, No Bad Breath", free Dry Mouth mints on
-  one-time orders of $30 or more, Dec 29, 2026 through Jan 1, 2027 (ET).
+  one-time orders of $30 or more, Dec 29, 2026 (ET) until 11:59pm PST on
+  Jan 1, 2027. The banner, bar and regular hero use the same end time.
   The NYEFRESH discount code in Shopify admin makes the mints free; the
   script applies it and never leaves the mints in the cart at full
   price. Keep the threshold and dates in step with that discount.
@@ -55,9 +56,9 @@
   assign auto_add_threshold = 3000
   assign auto_add_discount_code = 'NYEFRESH'
   assign auto_add_one_time_only = true
-  # Runs from auto_add_starts_at until just before auto_add_ends_at (US Eastern).
+  # Runs from auto_add_starts_at until auto_add_ends_at.
   assign auto_add_starts_at = '2026-12-29T00:00:00-05:00'
-  assign auto_add_ends_at = '2027-01-02T00:00:00-05:00'
+  assign auto_add_ends_at = '2027-01-01T23:59:00-08:00'
 
   assign auto_add_variant = all_products[auto_add_product_handle].selected_or_first_available_variant
 -%}

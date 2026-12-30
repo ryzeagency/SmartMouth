@@ -195,6 +195,12 @@
     </div>
   </div>
 </section>
+{%- if until_ts > 0 and request.design_mode == false -%}
+  {%- comment -%} In case a cached copy of the page is served after the end time. {%- endcomment -%}
+  <script>
+    if (Date.now() >= {{ until_ts }} * 1000) document.getElementById('shopify-section-{{ section.id }}').remove();
+  </script>
+{%- endif -%}
 {%- endunless -%}
 
 {% schema %}
@@ -207,7 +213,7 @@
       "type": "text",
       "id": "show_until",
       "label": "Hide after",
-      "info": "Date, time and timezone, for example 2027-01-02T00:00:00-05:00. Clear it to keep the hero showing. Use the same date in the regular hero's 'Show from'."
+      "info": "Date, time and timezone, for example 2027-01-01T23:59:00-08:00. Clear it to keep the hero showing. Use the same date in the regular hero's 'Show from'."
     },
     {
       "type": "header",

@@ -188,6 +188,12 @@
     </div>
   </div>
 </div>
+{%- if bar_until > 0 and request.design_mode == false -%}
+  {%- comment -%} In case a cached copy of the page is served after the end time. {%- endcomment -%}
+  <script>
+    if (Date.now() >= {{ bar_until }} * 1000) document.getElementById('shopify-section-{{ section.id }}').remove();
+  </script>
+{%- endif -%}
 {%- endunless -%}
 
 {% schema %}
@@ -203,7 +209,7 @@
       "type": "text",
       "id": "show_until",
       "label": "Hide the bar after",
-      "info": "Optional. Date, time and timezone, for example 2027-01-02T00:00:00-05:00. Clear it to keep the bar showing."
+      "info": "Optional. Date, time and timezone, for example 2027-01-01T23:59:00-08:00. Clear it to keep the bar showing."
     },
     {
       "type": "color_background",
